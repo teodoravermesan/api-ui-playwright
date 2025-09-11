@@ -3,12 +3,10 @@ export class TestData {
 
     generateTestUser() {
         const timestamp = Date.now();
-        this.currentUser = {
+        return {
             userName: `testuser${timestamp}`,
-            password: 'Demo@123!',
-            email: `testuser${timestamp}@example.com`
+            password: 'Demo@123!'
         };
-        return this.currentUser;
     }
 
     getCurrentUser() {
