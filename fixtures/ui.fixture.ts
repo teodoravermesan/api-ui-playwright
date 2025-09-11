@@ -1,16 +1,21 @@
 import { test as base } from '@playwright/test';
-import { ApiClient, createApiContext } from '../utils/apiClient';
+import { ApiClient } from '../utils/apiClient';
+import { LoginPage } from '../pages/loginPage';
 
-type MyFixtures = {
-  api: ApiClient;
+type Fixtures = {
+  apiClient: ApiClient;
+  loginPage: LoginPage;
 };
 
-export const test = base.extend<MyFixtures>({
-  api: async ({}, use) => {
-    const apiClient = await createApiContext(); // your API key
+export const test = base.extend<Fixtures>({
+  apiClient: async ({ request }, use) => {
+    const apiClient = new ApiClient(request);
     await use(apiClient);
-    await apiClient['api'].dispose();
   },
+  loginPage: async ({ page }, use) => {
+    const loginPage = new LoginPage(page);
+    await use(loginPage);
+  }
 });
 
 export { expect } from '@playwright/test';

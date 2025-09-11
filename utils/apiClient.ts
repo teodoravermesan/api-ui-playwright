@@ -1,27 +1,27 @@
-import { APIRequestContext, request } from '@playwright/test';
+import { APIRequestContext } from '@playwright/test';
+
+interface User {
+    userName: string;
+    password: string;
+}
 
 export class ApiClient {
-  private api: APIRequestContext;
+    private readonly baseUrl: string = 'https://demoqa.com/Account/v1';
 
-  constructor(api: APIRequestContext) {
-    this.api = api;
-  }
+    constructor(private api: APIRequestContext) {}
 
-  // Create a new user via Reqres API with API key
-  async createUser(user: { username: string; password: string; job: string}) {
-    return this.api.post('https://reqres.in/api/users', {
-      data: user,
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': 'reqres-free-v1', // <-- add your API key here
-      },
-    });
-  }
+    async createUser(user: User) {
+        const response = await this.api.post(`${this.baseUrl}/User`, {
+            data: user,
+            headers: {
+                'Content-Type': 'application/json'
+            },
+        });
+
+        return {
+            status: response.status(),
+            data: await response.json().catch(() => null)
+        };
+    }
 }
 
-
-// Create API client instance
-export async function createApiContext(): Promise<ApiClient> {
-  const apiContext: APIRequestContext = await request.newContext();
-  return new ApiClient(apiContext);
-}

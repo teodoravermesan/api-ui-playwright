@@ -1,11 +1,20 @@
-import { defineConfig } from '@playwright/test';
+import { PlaywrightTestConfig } from '@playwright/test';
 
-export default defineConfig({
-  testDir: './tests',
-  use: {
-    baseURL: 'https://demoqa.com',
-    headless: true,
-    screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
-  },
-});
+const config: PlaywrightTestConfig = {
+    testDir: './tests',
+    timeout: 30000,
+    retries: 1,
+    use: {
+        baseURL: 'https://demoqa.com',
+        trace: 'on-first-retry',
+        screenshot: 'only-on-failure',
+    },
+    projects: [
+        {
+            name: 'Chrome',
+            use: { browserName: 'chromium' },
+        }
+    ]
+};
+
+export default config;
